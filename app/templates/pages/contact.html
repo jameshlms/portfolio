@@ -9,9 +9,11 @@
     {% endif %}
 {% endblock %}
 {% block content %}
-    <section class="contact">
-        <h1>Contact</h1>
-        <p class="prose">Hiring, planning a project, or interested in collaborating? Get in touch, or find out more about me and my work below.</p>
+    <div class="contact page-sections">
+        <section class="contact-intro">
+            <h1>Contact</h1>
+            <p class="prose">Hiring, planning a project, or interested in collaborating? Get in touch, or find out more about me and my work below.</p>
+        </section>
         <section class="contact-direct" aria-labelledby="contact-direct-title">
             <h2 id="contact-direct-title"
                 class="contact-direct__title">Get in Touch or Find More About Me</h2>
@@ -122,5 +124,5 @@
                 {% include "fragments/_contact_form.html" %}
             </section>
         {% endif %}
-    </section>
+    </div>
 {% endblock %}

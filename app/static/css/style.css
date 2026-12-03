@@ -80,6 +80,38 @@
 /* The page scrollbar is an overlay drawn by OverlayScrollbars (js/scrollbars.js).
    These standard properties style the native scrollbar it falls back to when
    JavaScript is off or the OS already overlays its scrollbars. */
+/* Visually hidden but reachable by keyboard focus — standard skip-link pattern. */
+.skip-to-content {
+    position: absolute;
+    top: -100%;
+    left: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background-color: var(--primary);
+    color: var(--text-dark-primary);
+    font-size: 0.95rem;
+    text-decoration: none;
+    z-index: 10000;
+    transition: top 0.1s ease;
+}
+
+.skip-to-content:focus {
+    top: 0;
+}
+
+/* Visually hidden but present in the accessibility tree. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 html {
     height: 100%;
     background-color: var(--bg-primary);
@@ -165,19 +197,18 @@ body::before {
     z-index: 9999;
 }
 
-header, footer {
+.site-header, .site-footer {
     color: white;
     padding: 1.0rem 15%;
     display: flex;
     align-items: center;
-
 }
 
-header {
+.site-header {
     background-color: var(--bg-primary);
 }
 
-footer {
+.site-footer {
     height: 3rem;
     background-color: var(--bg-primary);
 }
@@ -282,9 +313,23 @@ nav {
     border-radius: 100%;
 }
 
+/* Full-screen section layout: each direct child <section> fills the viewport.
+   Add .page-sections to the outer wrapper; use .section--natural to opt a
+   specific section out of the full-height constraint. */
+.page-sections > section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-sections > section.section--natural {
+    min-height: unset;
+    display: block;
+}
+
 /* Contact page */
-/* Keep the intro to the same measure as the sections below it. */
-.contact > .prose {
+.contact-intro .prose {
     max-width: 40rem;
     margin-inline: auto;
 }
@@ -735,12 +780,12 @@ nav {
     justify-content: center;
 }
 
-.post__back a {
+.post__back {
     color: var(--text-muted);
     text-decoration: none;
 }
 
-.post__back a:hover {
+.post__back:hover {
     color: var(--text-light-primary);
 }
 

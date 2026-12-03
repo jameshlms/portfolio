@@ -30,7 +30,9 @@
             </ul>
         </nav>
     {% endif %}
-    {% if index.tag %}<h2 class="post-list__heading">Posts tagged {{ index.tag }}</h2>{% endif %}
+    <h2 class="post-list__heading{% if not index.tag %} sr-only{% endif %}">
+        {% if index.tag %}Posts tagged {{ index.tag }}{% else %}All posts{% endif %}
+    </h2>
     {% if index.posts %}
         <ol class="post-cards">
             {% for post in index.posts %}

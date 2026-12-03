@@ -6,13 +6,11 @@
 {% endblock %}
 {% block content %}
     <article class="post">
-        <div class="post__header">
-            <p class="post__back">
-                <a href="{{ url_for('blog') }}">← All posts</a>
-            </p>
+        <header class="post__header">
+            <a class="post__back" href="{{ url_for('blog') }}">← All posts</a>
             <h1>{{ post.title }}</h1>
             {% include "components/_post_meta.html" %}
-        </div>
+        </header>
         {# Rendered from Markdown at sync time with raw HTML disabled (adapters/markdown.py). #}
         <div class="post__body">{{ post.html | safe }}</div>
     </article>
