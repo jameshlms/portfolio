@@ -80,27 +80,6 @@
 /* The page scrollbar is an overlay drawn by OverlayScrollbars (js/scrollbars.js).
    These standard properties style the native scrollbar it falls back to when
    JavaScript is off or the OS already overlays its scrollbars. */
-/* Visually hidden but reachable by keyboard focus — standard skip-link pattern.
-   transform is relative to the element's own height, so it reliably hides
-   above the fold regardless of the containing block (e.g. OverlayScrollbars). */
-.skip-to-content {
-    position: absolute;
-    top: 0;
-    left: 0.75rem;
-    padding: 0.5rem 1rem;
-    border-radius: 0 0 0.5rem 0.5rem;
-    background-color: var(--primary);
-    color: var(--text-dark-primary);
-    font-size: 0.95rem;
-    text-decoration: none;
-    z-index: 10000;
-    transform: translateY(-100%);
-    transition: transform 0.1s ease;
-}
-
-.skip-to-content:focus {
-    transform: translateY(0);
-}
 
 /* Visually hidden but present in the accessibility tree. */
 .sr-only {
