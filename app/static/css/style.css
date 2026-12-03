@@ -77,10 +77,6 @@
     initial-value: 1;
 }
 
-/* The page scrollbar is an overlay drawn by OverlayScrollbars (js/scrollbars.js).
-   These standard properties style the native scrollbar it falls back to when
-   JavaScript is off or the OS already overlays its scrollbars. */
-
 /* Visually hidden but present in the accessibility tree. */
 .sr-only {
     position: absolute;
@@ -102,26 +98,6 @@ html {
     scrollbar-color: var(--surface-active) transparent;
 }
 
-/* Overlay scrollbar theme: a translucent light handle with no track, widening on
-   hover. --os-padding-axis insets it from the top and bottom of the viewport. */
-.os-theme-site {
-    --os-size: 20px;
-    --os-padding-perpendicular: 6px;
-    --os-padding-axis: 8px;
-    --os-track-border-radius: 10px;
-    --os-track-bg: none;
-    --os-track-bg-hover: none;
-    --os-track-bg-active: none;
-    --os-handle-border-radius: 10px;
-    --os-handle-bg: rgb(255 255 255 / 0.2);
-    --os-handle-bg-hover: rgb(255 255 255 / 0.32);
-    --os-handle-bg-active: rgb(255 255 255 / 0.42);
-    --os-handle-min-size: 33px;
-    --os-handle-perpendicular-size: 70%;
-    --os-handle-perpendicular-size-hover: 100%;
-    --os-handle-perpendicular-size-active: 100%;
-    --os-handle-interactive-area-offset: 4px;
-}
 
 body {
     margin: 0;
