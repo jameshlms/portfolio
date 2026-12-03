@@ -80,10 +80,12 @@
 /* The page scrollbar is an overlay drawn by OverlayScrollbars (js/scrollbars.js).
    These standard properties style the native scrollbar it falls back to when
    JavaScript is off or the OS already overlays its scrollbars. */
-/* Visually hidden but reachable by keyboard focus — standard skip-link pattern. */
+/* Visually hidden but reachable by keyboard focus — standard skip-link pattern.
+   transform is relative to the element's own height, so it reliably hides
+   above the fold regardless of the containing block (e.g. OverlayScrollbars). */
 .skip-to-content {
     position: absolute;
-    top: -100%;
+    top: 0;
     left: 0.75rem;
     padding: 0.5rem 1rem;
     border-radius: 0 0 0.5rem 0.5rem;
@@ -92,11 +94,12 @@
     font-size: 0.95rem;
     text-decoration: none;
     z-index: 10000;
-    transition: top 0.1s ease;
+    transform: translateY(-100%);
+    transition: transform 0.1s ease;
 }
 
 .skip-to-content:focus {
-    top: 0;
+    transform: translateY(0);
 }
 
 /* Visually hidden but present in the accessibility tree. */
@@ -108,6 +111,7 @@
     margin: -1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
 }
@@ -205,7 +209,9 @@ body::before {
 }
 
 .site-header {
-    background-color: var(--bg-primary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .site-footer {
@@ -329,23 +335,10 @@ nav {
 }
 
 /* Contact page */
-.contact-intro .prose {
-    max-width: 40rem;
-    margin-inline: auto;
-}
-
-/* Direct links get their own block, set apart from the intro above and the
-   cream form section below. */
 .contact-direct {
     max-width: 40rem;
     margin: 0 auto;
-    padding: 2.5rem 0 4rem;
-}
-
-.contact-direct__title {
-    margin: 0 0 1.25rem;
-    font-size: 1.6rem;
-    text-align: center;
+    padding: 2rem 0;
 }
 
 .contact-links {
